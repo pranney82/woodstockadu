@@ -94,12 +94,26 @@ Runs the site and `/api/lead` locally. Put local secrets in a `.dev.vars` file
 - **Street address + GA license #** — real phone ((404) 308-3305) and email
   (peterranney@gmail.com) are live in footers and JSON-LD; street address and
   license number are still omitted — add them everywhere at once when available.
-- **www subdomain** — `www.woodstockadu.com` 522s; add it as a custom domain (or
-  redirect) in the Pages project.
 - **Cloudflare Web Analytics** — beacon tags were removed (they carried a placeholder
   token); enable Automatic Setup in the CF dashboard or re-add tags with a real token.
 - **Geocoder** — the site uses free OpenStreetMap geocoding (good for launch). For higher
   traffic, swap the `geocode()` function to Mapbox/Google and add the key.
+
+## Search (SEO)
+
+- **One address:** `functions/_middleware.js` sends `www.woodstockadu.com` and
+  `woodstockadu.pages.dev` to `https://woodstockadu.com` (301), so Google indexes one copy.
+  Note: the middleware makes every request run through Pages Functions (fine on the free
+  plan's 100k/day at current traffic).
+- **Sitemap:** bump `<lastmod>` in `public/sitemap.xml` for any page you change.
+- **IndexNow (Bing, Yandex, etc.):** the key file is `public/07e1156434bc8c32eca3b9cf5b3420c7.txt`.
+  After a deploy, tell them what changed:
+  ```bash
+  curl -s -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json' \
+    -d '{"host":"woodstockadu.com","key":"07e1156434bc8c32eca3b9cf5b3420c7","urlList":["https://woodstockadu.com/"]}'
+  ```
+- **Google Search Console:** domain property `woodstockadu.com`, sitemap
+  `https://woodstockadu.com/sitemap.xml`.
 
 ## Notes / disclaimers
 
