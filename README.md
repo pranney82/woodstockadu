@@ -112,7 +112,8 @@ Runs the site and `/api/lead` locally. Put local secrets in a `.dev.vars` file
   curl -s -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json' \
     -d '{"host":"woodstockadu.com","key":"07e1156434bc8c32eca3b9cf5b3420c7","urlList":["https://woodstockadu.com/"]}'
   ```
-- **Google Search Console:** domain property `woodstockadu.com`, sitemap
+- **Google Search Console:** URL-prefix property `https://woodstockadu.com/` (verified
+  2026-12-01 through the domain's DNS record; don't remove it). Sitemap submitted:
   `https://woodstockadu.com/sitemap.xml`.
 
 ## Notes / disclaimers
